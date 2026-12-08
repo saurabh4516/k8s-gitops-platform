@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #14211d;
+  background: #faf9f6;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; min-width: 320px; }
+button, input, textarea { font: inherit; }
+button { cursor: pointer; }
+.page-wrap { width: min(1180px, calc(100% - 40px)); margin-inline: auto; }
+.nav-link { font-size: 13px; font-weight: 550; color: rgb(20 33 29 / 65%); transition: color .18s ease; }
+.nav-link:hover, .nav-link.active { color: #1d5948; }
+.icon-button { display: grid; width: 40px; height: 40px; place-items: center; border-radius: 999px; transition: background .2s ease; }
+.icon-button:hover { background: rgb(29 89 72 / 8%); }
+.primary-button, .secondary-button { display: inline-flex; min-height: 46px; align-items: center; justify-content: center; gap: 9px; border-radius: 999px; padding: 0 21px; font-size: 13px; font-weight: 650; transition: transform .18s ease, background .18s ease; }
+.primary-button { background: #1d5948; color: #fff; }
+.primary-button:hover { background: #164638; transform: translateY(-1px); }
+.secondary-button { border: 1px solid rgb(20 33 29 / 18%); color: #14211d; }
+.secondary-button:hover { background: white; }
+.eyebrow { font-size: 10px; font-weight: 750; letter-spacing: .16em; color: #1d5948; }
+.section-title { margin-top: 8px; font-size: clamp(1.9rem, 3.6vw, 2.8rem); font-weight: 620; letter-spacing: -.045em; line-height: 1.1; }
+.serif-accent { font-family: Georgia, "Times New Roman", serif; font-weight: 400; font-style: italic; color: #1d5948; letter-spacing: -.08em; }
+.hero-art { background: #e9c6a9; isolation: isolate; }
+.hero-art::before { position: absolute; z-index: -1; inset: 12% 9%; border: 1px solid rgb(255 255 255 / 45%); border-radius: 48% 52% 43% 57%; content: ""; transform: rotate(-15deg); }
+.hero-orbit { position: absolute; border: 1px solid rgb(255 255 255 / 55%); border-radius: 50%; }
+.hero-orbit-one { width: 76%; height: 76%; transform: rotate(30deg); }
+.hero-orbit-two { width: 94%; height: 46%; transform: rotate(-35deg); }
+.hero-sun { position: absolute; top: 14%; right: 16%; width: 105px; height: 105px; border-radius: 50%; background: #f3dfaa; }
+.hero-product { position: absolute; display: flex; flex-direction: column; justify-content: space-between; padding: 18px; box-shadow: 0 20px 50px rgb(68 45 32 / 18%); }
+.hero-product span { font-size: 9px; letter-spacing: .12em; text-transform: uppercase; opacity: .7; }
+.hero-product strong { font-family: Georgia, serif; font-size: clamp(16px, 2.4vw, 24px); font-weight: 500; }
+.hero-product-one { top: 27%; left: 18%; width: 39%; height: 48%; border-radius: 46% 46% 14px 14px; background: #346958; color: white; transform: rotate(-8deg); }
+.hero-product-two { right: 15%; bottom: 17%; width: 38%; height: 39%; border-radius: 12px 12px 45% 45%; background: #e98769; color: white; transform: rotate(8deg); }
+.hero-sticker { position: absolute; top: 15%; left: 12%; display: grid; width: 76px; height: 76px; place-items: center; border-radius: 50%; background: #fff8eb; color: #1d5948; font-family: Georgia, serif; font-size: 13px; line-height: 1.05; text-align: center; transform: rotate(-12deg); }
+.hero-caption { position: absolute; bottom: 6%; left: 7%; color: #fff; font-size: 11px; line-height: 1.5; text-shadow: 0 1px 5px rgb(0 0 0 / 20%); }
+.product-image { aspect-ratio: 4 / 4.7; background: #e8eee8; }
+.product-tone-1 { background: #efe3d5; }
+.product-tone-2 { background: #e9e3ed; }
+.product-tone-3 { background: #e3ebe9; }
+.product-placeholder { display: grid; width: 100%; height: 100%; min-height: 150px; place-items: center; padding: 18px; color: rgb(20 33 29 / 55%); font-family: Georgia, serif; font-size: clamp(14px, 2vw, 23px); font-style: italic; text-align: center; }
+.category-pill { border: 1px solid rgb(20 33 29 / 12%); border-radius: 999px; padding: 9px 16px; font-size: 12px; color: rgb(20 33 29 / 70%); transition: all .18s ease; }
+.category-pill:hover, .category-pill-active { border-color: #1d5948; background: #1d5948; color: white; }
+.form-label { display: block; font-size: 13px; font-weight: 600; }
+.form-input { display: block; width: 100%; margin-top: 8px; border: 1px solid rgb(20 33 29 / 14%); border-radius: 11px; background: white; padding: 12px 13px; font-size: 14px; outline: none; transition: border-color .2s ease, box-shadow .2s ease; }
+.form-input:focus { border-color: #1d5948; box-shadow: 0 0 0 3px rgb(29 89 72 / 10%); }
+.status-pill { display: inline-flex; border-radius: 999px; background: #eaf4ef; padding: 6px 11px; font-size: 11px; font-weight: 650; text-transform: capitalize; color: #1d5948; }
+@media (max-width: 640px) {
+  .page-wrap { width: min(100% - 28px, 1180px); }
+  .hero-art { min-height: 340px; }
+  .hero-product-one { left: 16%; }
+}

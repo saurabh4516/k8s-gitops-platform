@@ -1,0 +1,16 @@
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: "{{ include "customer-service.fullname" . }}-test-connection"
+  labels:
+    app.kubernetes.io/name: customer-service-test
+  annotations:
+    "helm.sh/hook": test
+spec:
+  containers:
+    - name: wget
+      image: busybox
+      command: ['wget']
+      args: ['http://customer-service:3003/health']
+  restartPolicy: Never

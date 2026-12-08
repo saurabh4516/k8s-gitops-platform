@@ -1,0 +1,89 @@
+
+replicaCount: 1
+
+image:
+  repository: cloudcart-customer-service
+  pullPolicy: IfNotPresent
+  tag: "latest"
+
+imagePullSecrets: []
+nameOverride: ""
+fullnameOverride: "customer-service-helm"
+
+serviceAccount:
+  create: true
+  automount: false
+  annotations: {}
+  name: ""
+
+podAnnotations: {}
+podLabels: {}
+podSecurityContext: {}
+securityContext: {}
+
+service:
+  enabled: false
+  type: ClusterIP
+  port: 3003
+
+containerPort: 3003
+
+env:
+  - name: NODE_ENV
+    value: "production"
+  - name: PORT
+    value: "3003"
+  - name: CORS_ORIGIN
+    value: "http://localhost:8081"
+
+secretEnv:
+  - name: DATABASE_URL
+    secretName: cloudcart-secrets
+    secretKey: DATABASE_URL
+  - name: JWT_SECRET
+    secretName: cloudcart-secrets
+    secretKey: JWT_SECRET
+
+ingress:
+  enabled: false
+  className: ""
+  annotations: {}
+  hosts: []
+  tls: []
+
+httpRoute:
+  enabled: false
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 64Mi
+  limits:
+    cpu: 300m
+    memory: 256Mi
+
+livenessProbe:
+  httpGet:
+    path: /health
+    port: http
+  initialDelaySeconds: 20
+  periodSeconds: 10
+
+readinessProbe:
+  httpGet:
+    path: /health
+    port: http
+  initialDelaySeconds: 10
+  periodSeconds: 5
+
+autoscaling:
+  enabled: false
+  minReplicas: 1
+  maxReplicas: 8
+  targetCPUUtilizationPercentage: 80
+
+volumes: []
+volumeMounts: []
+nodeSelector: {}
+tolerations: []
+affinity: {}

@@ -1,0 +1,11 @@
+---
+- name: Configure CloudCart Kubernetes worker nodes
+  hosts: role_worker
+  become: true
+  gather_facts: true
+
+  roles:
+    - node-setup
+    - node-exporter
+    - prometheus-config
+    - alertmanager-config

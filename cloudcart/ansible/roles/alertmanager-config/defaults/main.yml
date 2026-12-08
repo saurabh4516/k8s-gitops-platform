@@ -1,0 +1,5 @@
+---
+alertmanager_config_dir: /opt/cloudcart/alertmanager
+alertmanager_slack_api_url: "https://hooks.slack.com/services/REPLACE/ME/WITH_SECRET"
+alertmanager_slack_channel: "#cloudcart-alerts"
+alertmanager_receiver_name: cloudcart-slack

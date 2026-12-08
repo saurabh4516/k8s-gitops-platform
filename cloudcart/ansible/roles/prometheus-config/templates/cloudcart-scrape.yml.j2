@@ -1,0 +1,13 @@
+- job_name: cloudcart-node-exporter
+  scrape_interval: {{ prometheus_scrape_interval }}
+  static_configs:
+    - targets:
+{% for host in groups['role_worker'] | default([]) %}
+        - '{{ host }}:{{ prometheus_node_exporter_port }}'
+{% endfor %}
+{% if prometheus_extra_targets | length > 0 %}
+    - targets:
+{% for target in prometheus_extra_targets %}
+        - '{{ target }}'
+{% endfor %}
+{% endif %}

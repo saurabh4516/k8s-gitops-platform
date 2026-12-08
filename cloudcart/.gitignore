@@ -1,0 +1,19 @@
+node_modules
+dist
+.env
+.env.*
+!.env.example
+coverage
+.DS_Store
+*.log
+.idea
+.vscode
+
+# Generated frontend build files
+*.tsbuildinfo
+vite.config.js
+vite.config.d.ts
+
+# Temporary Terraform pricing research
+/infrastructure/terraform/*pricing*.json
+/infrastructure/terraform/eks-price-check.json
